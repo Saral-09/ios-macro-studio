@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS Macro Studio</title>
+<style>
+:root{--bg:#0b0d12;--panel:#121620;--panel2:#171d29;--line:#283142;--muted:#8994a7;--text:#eef2fa;--accent:#8b7cff;--accent2:#b2a8ff;--green:#42d6a0;--red:#ff667b;--amber:#f6c56b;--shadow:0 18px 50px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 20% -10%,#1a1a35 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#1a2130;color:var(--text);transition:.15s}button:hover{border-color:#6357bd;background:#222a3c}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(135deg,#796af0,#5d50d0);border-color:#887cf6;color:white;font-weight:650}.primary:hover{background:linear-gradient(135deg,#8a7dff,#695ce1)}.danger{color:#ff8998;border-color:#5b2a37;background:#281821}.quiet{background:transparent}.small{padding:6px 9px;font-size:12px}.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.topbar{height:68px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:rgba(11,13,18,.82);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9c8fff,#5648c9);display:grid;place-items:center;box-shadow:0 7px 22px #6558d744}.brand-mark svg{width:20px}.brand-title{font-size:15px;font-weight:750;letter-spacing:.02em}.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}.top-right{display:flex;align-items:center;gap:14px}.connection{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px;background:#111722}.dot{width:7px;height:7px;background:#697386;border-radius:50%}.dot.good{background:var(--green);box-shadow:0 0 0 4px #42d6a018}.dot.bad{background:var(--red)}.local-tag{font-size:11px;color:#aab4c6;border-left:1px solid var(--line);padding-left:14px}.app{max-width:1720px;margin:0 auto;padding:22px 24px 28px}.workspace{display:grid;grid-template-columns:minmax(380px,.95fr) minmax(480px,1.05fr);gap:18px;align-items:stretch}.panel{background:linear-gradient(180deg,rgba(22,28,40,.96),rgba(17,22,32,.98));border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden;min-width:0}.panel-head{height:61px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.panel-heading{display:flex;align-items:center;gap:10px}.eyebrow{font-size:10px;letter-spacing:.12em;color:#9ca8bd;font-weight:750}.panel-title{font-size:14px;font-weight:700;margin-top:3px}.head-actions{display:flex;gap:7px;align-items:center}.device-body{padding:14px 16px 16px}.device-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}.device-meta{font-size:11px;color:var(--muted)}.mode-pills{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;background:#0d1119;gap:2px}.mode-pills button{border:0;background:transparent;color:var(--muted);padding:6px 9px;font-size:11px}.mode-pills button.active{color:white;background:#302a59;box-shadow:inset 0 0 0 1px #574da0}.screen-stage{height:min(65vh,720px);min-height:390px;background:radial-gradient(ellipse at center,#171d2b,#0a0d13 72%);border:1px solid #242d3c;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.stage-grid{position:absolute;inset:0;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}#liveWrap{position:absolute;inset:8px;z-index:1;display:none;box-shadow:0 10px 45px #0008;border-radius:10px;overflow:hidden;background:#080b11}#liveWrap.visible{display:block}#liveFrame{display:block;width:100%;height:100%;border:0;background:#080b11}#liveOpenLink{font-size:10px;color:#b5aaff;text-decoration:none;white-space:nowrap}.screen-placeholder{position:absolute;text-align:center;max-width:270px;padding:20px;color:var(--muted);font-size:12px;line-height:1.65;z-index:3;pointer-events:none}.screen-placeholder svg{width:42px;height:42px;margin-bottom:12px;opacity:.65}.screen-wrap{position:relative;z-index:1;max-width:100%;max-height:100%;display:none;box-shadow:0 10px 45px #0008;border-radius:10px;overflow:hidden}.screen-wrap.visible{display:block}.stream-settings{margin-top:10px;border:1px solid #293448;border-radius:10px;background:#0d121b;overflow:hidden}.stream-settings summary{cursor:pointer;padding:10px 12px;color:#c7d0df;font-size:11px;font-weight:700;list-style:none}.stream-settings summary::-webkit-details-marker{display:none}.stream-settings summary:after{content:"＋";float:right;color:#a99cff}.stream-settings[open] summary:after{content:"−"}.stream-settings-body{border-top:1px solid #283142;padding:11px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.setting-field{min-width:0}.setting-field label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.setting-field select{width:100%;background:#111927;border:1px solid #344056;color:var(--text);border-radius:7px;padding:8px;font:inherit;font-size:11px}.setting-note{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.55}.setting-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;grid-column:1/-1}#phoneImage{display:block;max-width:100%;max-height:min(65vh,720px);width:auto;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}#selectionLayer{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}.screen-wrap.tap-mode #selectionLayer{cursor:crosshair}.screen-footer{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:8px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.templates-section{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.section-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section-title{font-size:12px;font-weight:700}.count{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:99px}.template-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:8px}.template-card{min-width:0;border:1px solid #2a3445;background:#0e131d;border-radius:9px;overflow:hidden}.template-thumb{height:57px;display:grid;place-items:center;background:#080b11;overflow:hidden}.template-thumb img{max-width:100%;max-height:100%;object-fit:contain}.template-info{padding:7px 8px}.template-name{font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.template-size{font-size:9px;color:var(--muted);margin-top:3px}.template-del{float:right;border:0;background:transparent;color:#718098;padding:0 2px;font-size:13px}.template-del:hover{color:var(--red);background:transparent}.empty-templates{font-size:11px;color:var(--muted);padding:13px;border:1px dashed #344056;border-radius:9px;text-align:center}.editor-body{padding:14px 15px 15px}.editor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.file-name{display:flex;align-items:center;gap:8px;font-size:11px;color:#c5cede}.file-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#243041;color:#a99cff;font-size:11px;font-weight:800}.editor-actions{display:flex;gap:7px}.editor-actions button{font-size:11px;padding:8px 12px}.editor-wrap{height:430px;min-height:350px;border:1px solid #2b3547;border-radius:10px;background:#0b1018;overflow:hidden;position:relative}.editor-wrap:focus-within{border-color:#6257c4;box-shadow:0 0 0 2px #7468dc1c}#scriptEditor{display:block;width:100%;height:100%;resize:none;border:0;outline:0;padding:16px 17px;background:transparent;color:#d8e2f1;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;caret-color:#b7aaff}#scriptEditor::selection{background:#6659aa88}.helper-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 1px 14px}.helper-text{font-size:10px;color:var(--muted);line-height:1.5}.helper-text code{color:#c4baff;background:#292543;padding:2px 4px;border-radius:4px}.helper-link{font-size:10px;color:#b5aaff;text-decoration:none;white-space:nowrap}.run-state{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;margin-top:5px}.run-state-left{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.run-dot{width:7px;height:7px;border-radius:50%;background:#687487}.run-dot.running{background:var(--green);box-shadow:0 0 0 4px #42d6a018}.logs-panel{margin-top:12px;border:1px solid #252f40;border-radius:10px;background:#0a0e15;overflow:hidden}.logs-head{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-bottom:1px solid #222b39;color:#aab5c7;font-size:10px;font-weight:750;letter-spacing:.08em}.logs-content{height:138px;overflow:auto;padding:7px 10px;font:10px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.log-row{display:flex;gap:9px;white-space:pre-wrap;word-break:break-word}.log-time{color:#66738b;flex:none}.log-msg{color:#c4cedd}.log-row.error .log-msg{color:#ff8b9a}.log-row.warn .log-msg{color:#f5ca77}.bottom-note{margin-top:14px;color:#778399;font-size:10px;line-height:1.5;display:flex;align-items:center;gap:8px}.bottom-note svg{width:14px;flex:none}.modal-backdrop{position:fixed;inset:0;background:#05070bd9;backdrop-filter:blur(6px);z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(450px,100%);border:1px solid #354158;border-radius:15px;background:#171e2b;box-shadow:0 24px 80px #000b;padding:19px}.modal h3{font-size:15px;margin:0 0 7px}.modal p{font-size:11px;color:var(--muted);margin:0 0 13px;line-height:1.5}.crop-preview{height:110px;background:#0b0f17;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;margin-bottom:14px;overflow:hidden}.crop-preview img{max-width:100%;max-height:100%;object-fit:contain}.modal label{font-size:10px;color:#aab5c7;display:block;margin-bottom:6px}.modal input{width:100%;padding:10px 11px;border-radius:8px;background:#0b1018;border:1px solid #37445b;color:white;outline:none}.modal input:focus{border-color:#8174ed}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#1c2635;border:1px solid #41506a;color:#eef2fa;border-radius:9px;padding:10px 14px;font-size:11px;z-index:30;transition:.2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:1050px){.workspace{grid-template-columns:1fr}.screen-stage{height:60vh}.editor-wrap{height:410px}}@media(max-width:600px){.app{padding:12px}.topbar{padding:0 13px}.local-tag{display:none}.panel-head{padding:0 12px}.device-body,.editor-body{padding:12px}.screen-stage{min-height:360px}.head-actions .small{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></div>
+    <div><div class="brand-title">iOS Macro Studio</div><div class="brand-sub">TrollVNC · templates · Python automation</div></div>
+  </div>
+  <div class="top-right">
+    <div class="connection"><span class="dot" id="connectionDot"></span><span id="connectionText">Connecting macro backend…</span></div>
+    <div class="local-tag">LOCAL WORKSPACE</div>
+  </div>
+</header>
+<main class="app">
+  <div class="workspace">
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-heading"><div><div class="eyebrow">01 / DEVICE</div><div class="panel-title">Live iPhone screen</div></div></div>
+        <div class="head-actions"><button class="small quiet" id="refreshBtn">↻ Refresh still</button></div>
+      </div>
+      <div class="device-body">
+        <div class="device-toolbar">
+          <div class="device-meta" id="deviceMeta">Connecting to TrollVNC · port 5901</div>
+          <div class="mode-pills"><button class="active" id="tapModeBtn">Live / tap</button><button id="captureModeBtn">＋ Capture template</button></div>
+        </div>
+        <div class="screen-stage" id="screenStage">
+          <div class="stage-grid"></div>
+          <div class="live-wrap" id="liveWrap"><iframe id="liveFrame" title="Live iPhone screen" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="no-referrer"></iframe></div>
+          <div class="screen-placeholder" id="screenPlaceholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18h4"/></svg><div><strong>Waiting for iPhone screen</strong></div><div>Waiting for the TrollVNC noVNC page. Keep TrollVNC running with its HTTP server enabled on port 5801.</div></div>
+          <div class="screen-wrap" id="screenWrap">
+            <img id="phoneImage" alt="Live iPhone screen">
+            <canvas id="selectionLayer"></canvas>
+          </div>
+        </div>
+        <div class="screen-footer"><div class="hint" id="screenHint">Direct TrollVNC noVNC viewer. Click the phone screen to tap it; use Capture template to select an image.</div><a class="helper-link" id="openDirectViewer" target="_blank" rel="noopener">Open viewer separately ↗</a><div class="device-meta mono" id="resolutionText">— × —</div></div>
+        <details class="stream-settings" id="streamSettings">
+          <summary>Browser viewer & macro performance settings</summary>
+          <div class="stream-settings-body">
+            <div class="setting-field"><label for="viewerQuality">noVNC JPEG quality</label><select id="viewerQuality"><option value="2">2 · fastest / soft</option><option value="3">3 · fast</option><option value="4" selected>4 · balanced</option><option value="5">5 · clearer</option><option value="6">6 · high detail</option><option value="8">8 · very high detail</option><option value="9">9 · maximum</option></select></div>
+            <div class="setting-field"><label for="viewerCompression">noVNC compression level</label><select id="viewerCompression"><option value="0">0 · no compression</option><option value="1" selected>1 · lowest server CPU</option><option value="2">2 · balanced</option><option value="4">4 · stronger compression</option><option value="6">6 · high compression</option><option value="9">9 · maximum (slowest)</option></select></div>
+            <div class="setting-field"><label for="macroCaptureFps">Macro screenshot sampling</label><select id="macroCaptureFps"><option value="4">4 FPS · lightest</option><option value="6">6 FPS · balanced</option><option value="8" selected>8 FPS · responsive</option><option value="10">10 FPS · faster</option><option value="12">12 FPS · high load</option><option value="16">16 FPS · experimental</option></select></div>
+            <div class="setting-field"><label for="vncEncoding">Macro VNC encoding</label><select id="vncEncoding"><option value="tight" selected>Tight</option><option value="hextile">Hextile</option></select></div>
+            <div class="setting-field"><label for="jpegQuality">Macro VNC JPEG quality (0–9)</label><select id="jpegQuality"><option value="2">2 · fastest</option><option value="3" selected>3 · light</option><option value="4">4 · balanced</option><option value="6">6 · clearer</option><option value="8">8 · high detail</option></select></div>
+            <div class="setting-field"><label for="vncPixelFormat">Macro VNC pixel format</label><select id="vncPixelFormat"><option value="auto" selected>Automatic</option><option value="rgb16">RGB565 · lower data</option></select></div>
+            <div class="setting-field"><label for="serverProfile">TrollVNC device output profile</label><select id="serverProfile"><option value="fast" selected>Fast · 50% scale / 30 FPS</option><option value="balanced">Balanced · 60% scale / 30 FPS</option><option value="sharp">Sharper · 75% scale / 30 FPS</option><option value="full">Full resolution / 30 FPS</option></select></div>
+            <div class="setting-note">The live panel opens TrollVNC’s actual /novnc/vnc.html viewer directly (not the landing page at /). The noVNC quality/compression options affect only that browser viewer. The separate Python VNC connection is used for macro screenshot matching and taps, with a lower sampling rate to reduce device load.</div>
+            <div class="setting-actions"><button class="small" id="applyViewerSettingsBtn">Apply browser viewer settings</button><button class="small" id="applyVncSettingsBtn">Apply macro settings</button><button class="small quiet" id="copyProfileBtn">Copy iPhone launch command</button><span class="device-meta" id="settingsStatus">noVNC JPEG 4 · compression 1 · macro 8 FPS</span></div>
+            <div class="setting-note" id="performanceStats">Waiting for macro screenshot connection…</div>
+            <div class="setting-note">Recommended starting point for iPhone 8 Plus: noVNC quality 3–4, compression 1, device scale 0.50, device capture cap 30 FPS, macro sampling 6–8 FPS. If the direct TrollVNC page is smooth in its own tab but not embedded, use “Open viewer separately” to compare browser embedding performance.</div>
+          </div>
+        </details>
+        <div class="templates-section">
+          <div class="section-line"><div class="section-title">Image templates</div><div class="count" id="templateCount">0 saved</div></div>
+          <div class="template-list" id="templateList"><div class="empty-templates">No templates yet. Select “Capture template” and drag over a button on the phone screen.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-heading"><div><div class="eyebrow">02 / AUTOMATION</div><div class="panel-title">Macro editor</div></div></div>
+        <div class="head-actions"><span class="count">Python</span></div>
+      </div>
+      <div class="editor-body">
+        <div class="editor-toolbar">
+          <div class="file-name"><span class="file-icon">PY</span><span>scripts / macro.py</span><span class="muted" id="saveState">· loaded</span></div>
+          <div class="editor-actions"><button id="saveBtn">Save</button><button class="primary" id="runBtn">▶ Run</button><button class="danger" id="stopBtn" disabled>■ Stop</button></div>
+        </div>
+        <div class="editor-wrap"><textarea id="scriptEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        <div class="helper-strip"><div class="helper-text">Use <code>tap_image("name")</code>, <code>find_image("name")</code>, <code>sleep(1)</code>, <code>log("text")</code> and <code>stop_requested()</code>.</div><a class="helper-link" href="#" id="helperBtn">Helper reference ↓</a></div>
+        <div class="run-state"><div class="run-state-left"><span class="run-dot" id="runDot"></span><span id="runText">Macro idle · waiting to run</span></div><span class="device-meta" id="lastSaved">Saved locally</span></div>
+        <div class="logs-panel">
+          <div class="logs-head"><span>EXECUTION LOG</span><button class="small quiet" id="clearLogsBtn">Clear view</button></div>
+          <div class="logs-content" id="logsContent"><div class="log-row"><span class="log-time">—</span><span class="log-msg">Dashboard ready. Connect TrollVNC to begin.</span></div></div>
+        </div>
+        <div class="bottom-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Macros execute on Windows. The embedded noVNC viewer handles live screen and manual clicks. The status badge reports the separate Python macro-control connection; its `vncdotool` dependency must be installed for template matching and scripted taps. The browser viewer can display the phone even while that macro channel is disconnected.</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="templateModal">
+  <div class="modal">
+    <h3>Save image template</h3>
+    <p>The selected area will be saved as a PNG and can be referenced by name in your Python macro.</p>
+    <div class="crop-preview"><img id="cropPreview" alt="Selected template preview"></div>
+    <label for="templateName">Unique template name</label>
+    <input id="templateName" maxlength="50" placeholder="e.g. no_thanks" autocomplete="off">
+    <div class="modal-actions"><button class="quiet" id="cancelTemplateBtn">Cancel</button><button class="primary" id="saveTemplateBtn">Save template</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const phoneImage = $('phoneImage');
+const liveWrap = $('liveWrap');
+const selectionLayer = $('selectionLayer');
+const ctx = selectionLayer.getContext('2d');
+const noVncBaseUrl = {{ vnc_http_url|tojson }};
+const noVncHost = {{ vnc_host|tojson }};
+const noVncHttpPort = {{ vnc_http_port|tojson }};
+const noVncRfbPort = {{ vnc_port|tojson }};
+
+function makeNoVncUrl(){
+  // TrollVNC's HTTP root is LibVNCServer's index.vnc landing page. It contains
+  // buttons that open /novnc/vnc.html, using the actual RFB port ($PORT), not
+  // the HTTP port. Embed that exact viewer URL directly and auto-connect.
+  const base = new URL(noVncBaseUrl);
+  if (!base.pathname.endsWith('/')) base.pathname += '/';
+  const url = new URL('novnc/vnc.html', base);
+  url.searchParams.set('autoconnect', 'true');
+  url.searchParams.set('host', noVncHost);
+  url.searchParams.set('port', String(noVncRfbPort));
+  url.searchParams.set('encrypt', '0'); // The current TrollVNC setup uses plain WS, not WSS.
+  url.searchParams.set('reconnect', 'true');
+  url.searchParams.set('reconnect_delay', '1000');
+  url.searchParams.set('resize', 'scale');
+  url.searchParams.set('shared', 'true');
+  url.searchParams.set('quality', $('viewerQuality').value || '4');
+  url.searchParams.set('compression', $('viewerCompression').value || '1');
+  // Do not set `path=websockify`: TrollVNC's generated index.vnc does not set
+  // a custom path and its bundled noVNC page uses the default connection path.
+  url.searchParams.delete('path');
+  return url.toString();
+}
+function connectNoVncViewer(){
+  const url = makeNoVncUrl();
+  $('liveFrame').src = url;
+  $('openDirectViewer').href = url;
+}
+let captureMode = false;
+let pointerStart = null;
+let pendingCrop = null;
+let deviceWidth = 0;
+let deviceHeight = 0;
+let lastLogsCount = 0;
+let toastTimer = null;
+
+function toast(message){
+  const el=$('toast'); el.textContent=message; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+function setMode(mode){
+  captureMode = mode === 'capture';
+  $('tapModeBtn').classList.toggle('active',!captureMode);
+  $('captureModeBtn').classList.toggle('active',captureMode);
+  $('screenHint').textContent = captureMode ? 'A fresh still is loaded for template selection. Drag around the button/image you want to save.' : 'Live preview: click directly inside the noVNC screen to send a tap.';
+  liveWrap.classList.toggle('visible',!captureMode);
+  $('screenWrap').classList.toggle('visible',captureMode && !!phoneImage.naturalWidth);
+  $('screenPlaceholder').style.display = captureMode ? (phoneImage.naturalWidth ? 'none' : 'block') : ((deviceWidth>0 && deviceHeight>0) ? 'none' : 'block');
+  ctx.clearRect(0,0,selectionLayer.width,selectionLayer.height);
+}
+function resizeSelectionLayer(){
+  if(!phoneImage.naturalWidth) return;
+  selectionLayer.width=phoneImage.naturalWidth;
+  selectionLayer.height=phoneImage.naturalHeight;
+  selectionLayer.style.width=phoneImage.clientWidth+'px';
+  selectionLayer.style.height=phoneImage.clientHeight+'px';
+  $('screenWrap').style.width=phoneImage.clientWidth+'px';
+  $('screenWrap').style.height=phoneImage.clientHeight+'px';
+}
+phoneImage.addEventListener('load',()=>{
+  if(captureMode){$('screenWrap').classList.add('visible');$('screenPlaceholder').style.display='none';}
+  resizeSelectionLayer();
+  $('resolutionText').textContent=phoneImage.naturalWidth+' × '+phoneImage.naturalHeight;
+});
+phoneImage.addEventListener('error',()=>{});
+function fitLiveWrap(){
+  // The embedded noVNC page scales its own canvas to this viewport. Keep the
+  // entire VNC page large rather than resizing a still-image element to phone ratio.
+  liveWrap.style.width='';
+  liveWrap.style.height='';
+}
+window.addEventListener('resize',()=>{resizeSelectionLayer();fitLiveWrap();});
+
+async function refreshFrame(){
+  try{
+    const response=await fetch('/api/frame?t='+Date.now(),{cache:'no-store'});
+    if(!response.ok) throw new Error('No screenshot is available yet. Check the VNC connection.');
+    const blob=await response.blob();
+    const url=URL.createObjectURL(blob);
+    const old=phoneImage.dataset.objectUrl;
+    phoneImage.dataset.objectUrl=url;
+    phoneImage.src=url;
+    if(old) URL.revokeObjectURL(old);
+    return true;
+  }catch(e){toast(e.message||'Could not capture a frame');return false;}
+}
+
+function pointerCoords(event){
+  const rect=selectionLayer.getBoundingClientRect();
+  const x=Math.max(0,Math.min(selectionLayer.width,(event.clientX-rect.left)*selectionLayer.width/rect.width));
+  const y=Math.max(0,Math.min(selectionLayer.height,(event.clientY-rect.top)*selectionLayer.height/rect.height));
+  return {x,y};
+}
+function drawSelection(a,b){
+  ctx.clearRect(0,0,selectionLayer.width,selectionLayer.height);
+  const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(a.x-b.x),h=Math.abs(a.y-b.y);
+  ctx.fillStyle='rgba(137,121,255,.20)';ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle='#b5aaff';ctx.lineWidth=Math.max(2,selectionLayer.width/500);ctx.setLineDash([8,5]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);
+}
+selectionLayer.addEventListener('pointerdown',(event)=>{
+  if(!phoneImage.naturalWidth)return;
+  event.preventDefault();selectionLayer.setPointerCapture(event.pointerId);
+  pointerStart=pointerCoords(event);
+  if(captureMode){drawSelection(pointerStart,pointerStart);}
+});
+selectionLayer.addEventListener('pointermove',(event)=>{
+  if(pointerStart && captureMode){drawSelection(pointerStart,pointerCoords(event));}
+});
+selectionLayer.addEventListener('pointerup',async(event)=>{
+  if(!pointerStart)return;
+  const end=pointerCoords(event),start=pointerStart;pointerStart=null;
+  if(captureMode){
+    const sx=Math.round(Math.min(start.x,end.x)),sy=Math.round(Math.min(start.y,end.y));
+    const sw=Math.round(Math.abs(start.x-end.x)),sh=Math.round(Math.abs(start.y-end.y));
+    ctx.clearRect(0,0,selectionLayer.width,selectionLayer.height);
+    if(sw<8||sh<8){toast('Select a larger area (at least 8×8 pixels).');return;}
+    const canvas=document.createElement('canvas');canvas.width=sw;canvas.height=sh;
+    canvas.getContext('2d').drawImage(phoneImage,sx,sy,sw,sh,0,0,sw,sh);
+    pendingCrop=canvas.toDataURL('image/png');
+    $('cropPreview').src=pendingCrop;
+    $('templateName').value='';
+    $('templateModal').classList.add('open');
+    $('templateName').focus();
+    setMode('tap');
+  }
+});
+selectionLayer.addEventListener('pointercancel',()=>{pointerStart=null;ctx.clearRect(0,0,selectionLayer.width,selectionLayer.height);});
+
+$('tapModeBtn').addEventListener('click',()=>setMode('tap'));
+$('captureModeBtn').addEventListener('click',async()=>{
+  setMode('capture');
+  const ok=await refreshFrame();
+  if(!ok){setMode('tap');return;}
+  toast('Drag over the item you want to save.');
+});
+$('refreshBtn').addEventListener('click',async()=>{
+  if(!captureMode){toast('Use Capture template to grab a still frame.');return;}
+  await refreshFrame();
+});
+$('serverProfile').addEventListener('change',()=>{});
+$('copyProfileBtn').addEventListener('click',async()=>{
+  const profile=$('serverProfile').value;
+  const scale=profile==='fast'?'0.50':profile==='balanced'?'0.60':profile==='sharp'?'0.75':'1.00';
+  const fps='30';
+  const command=`trollvncserver -p 5901 -H 5801 -s ${scale} -F ${fps}`;
+  try{await navigator.clipboard.writeText(command);toast('Copied. Stop TrollVNC first, then run this command in NewTerm.');}
+  catch(e){prompt('Copy this command into NewTerm after stopping the current server:',command);}
+});
+$('applyViewerSettingsBtn').addEventListener('click',()=>{
+  connectNoVncViewer();
+  $('settingsStatus').textContent = `noVNC JPEG ${$('viewerQuality').value} · compression ${$('viewerCompression').value}`;
+  toast('Browser viewer settings applied.');
+});
+$('applyVncSettingsBtn').addEventListener('click',async()=>{
+  const payload={
+    macro_capture_fps:Number($('macroCaptureFps').value),
+    vnc_encoding:$('vncEncoding').value,
+    jpeg_quality:Number($('jpegQuality').value),
+    vnc_pixel_format:$('vncPixelFormat').value
+  };
+  try{
+    const res=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'Could not apply VNC settings');
+    $('settingsStatus').textContent=`noVNC JPEG ${$('viewerQuality').value} · compression ${$('viewerCompression').value} · macro ${data.macro_capture_fps} FPS`;
+    toast(data.reconnecting?'VNC settings applied; reconnecting…':'VNC settings saved');
+  }catch(e){toast(e.message);}
+});
+$('macroCaptureFps').addEventListener('change',async()=>{
+  try{
+    const res=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({macro_capture_fps:Number($('macroCaptureFps').value)})});
+    const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'Could not update setting');
+    $('settingsStatus').textContent=`noVNC JPEG ${$('viewerQuality').value} · compression ${$('viewerCompression').value} · macro ${data.macro_capture_fps} FPS`;
+  }catch(e){toast(e.message);}
+});
+$('templateName').addEventListener('keydown',(e)=>{if(e.key==='Enter')$('saveTemplateBtn').click();if(e.key==='Escape')$('cancelTemplateBtn').click();});
+$('saveTemplateBtn').addEventListener('click',async()=>{
+  const name=$('templateName').value.trim();
+  if(!name){toast('Enter a name for the template.');return;}
+  try{
+    const response=await fetch('/api/templates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,image:pendingCrop})});
+    const data=await response.json();
+    if(!response.ok||!data.ok){toast(data.error||'Could not save template');return;}
+    $('templateModal').classList.remove('open');pendingCrop=null;
+    toast('Saved template: '+data.name);loadTemplates();
+  }catch(e){toast('Template save failed');}
+});
+
+async function loadTemplates(){
+  try{
+    const response=await fetch('/api/templates');const items=await response.json();
+    $('templateCount').textContent=items.length+' saved';
+    const list=$('templateList');list.innerHTML='';
+    if(!items.length){list.innerHTML='<div class="empty-templates">No templates yet. Select “Capture template” and drag over a button on the phone screen.</div>';return;}
+    for(const item of items){
+      const card=document.createElement('div');card.className='template-card';
+      const thumb=document.createElement('div');thumb.className='template-thumb';
+      const img=document.createElement('img');img.src=item.url+'?v='+Date.now();img.alt=item.name;thumb.appendChild(img);
+      const info=document.createElement('div');info.className='template-info';
+      const del=document.createElement('button');del.className='template-del';del.textContent='×';del.title='Delete template';
+      del.addEventListener('click',async()=>{
+        if(!confirm('Delete template '+item.name+'?'))return;
+        const res=await fetch('/api/templates/'+encodeURIComponent(item.name),{method:'DELETE'});const d=await res.json();
+        if(d.ok){toast('Deleted '+item.name);loadTemplates();}else toast(d.error||'Delete failed');
+      });
+      const title=document.createElement('div');title.className='template-name';title.textContent=item.name;title.appendChild(del);
+      const size=document.createElement('div');size.className='template-size';size.textContent=item.width+' × '+item.height;
+      info.append(title,size);card.append(thumb,info);list.appendChild(card);
+    }
+  }catch(e){}
+}
+
+async function loadScript(){
+  try{const res=await fetch('/api/script');const d=await res.json();$('scriptEditor').value=d.code||'';}
+  catch(e){toast('Could not load macro script');}
+}
+async function saveScript(showToast=true){
+  try{
+    const res=await fetch('/api/script',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('scriptEditor').value})});
+    const d=await res.json();if(!res.ok||!d.ok)throw new Error(d.error||'Save failed');
+    $('saveState').textContent='· saved';$('lastSaved').textContent='Saved '+new Date().toLocaleTimeString();
+    if(showToast)toast('Macro saved');return true;
+  }catch(e){toast(e.message);return false;}
+}
+$('saveBtn').addEventListener('click',()=>saveScript(true));
+$('runBtn').addEventListener('click',async()=>{
+  if(!await saveScript(false))return;
+  try{
+    const res=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('scriptEditor').value})});
+    const d=await res.json();if(!res.ok||!d.ok)throw new Error(d.error||'Could not start macro');
+    toast('Macro started');
+  }catch(e){toast(e.message);}
+});
+$('stopBtn').addEventListener('click',async()=>{
+  try{await fetch('/api/stop',{method:'POST'});toast('Stop requested');}catch(e){toast('Could not stop macro');}
+});
+$('clearLogsBtn').addEventListener('click',()=>{$('logsContent').innerHTML='';lastLogsCount=0;});
+$('helperBtn').addEventListener('click',(e)=>{
+  e.preventDefault();
+  const text=`SCRIPT HELPERS\n\nfind_image(name, threshold=0.82)\n  Returns a match dictionary or None.\n\ntap_image(name, threshold=0.82, timeout=0, interval=0.30)\n  Waits up to timeout seconds, taps the matched image centre, returns bool.\n\nwait_for_image(name, threshold=0.82, timeout=30, interval=0.30)\n  Waits without tapping.\n\ntap(x, y)\nswipe(x1, y1, x2, y2, duration=0.4)\nsleep(seconds)\nlog(message)\nstop_requested()\n\nTemplate names are the names shown in the left panel, without .png. Coordinates are native iPhone pixels.`;
+  alert(text);
+});
+$('scriptEditor').addEventListener('input',()=>{$('saveState').textContent='· unsaved';});
+
+async function pollStatus(){
+  try{
+    const res=await fetch('/api/status');const d=await res.json();
+    $('connectionDot').className='dot '+(d.connected?'good':'bad');
+    const missingVncPackage=String(d.message||'').includes("No module named 'vncdotool'");
+    $('connectionText').textContent=d.connected?'Macro VNC ready':(missingVncPackage?'Install vncdotool':'Macro VNC waiting');
+    $('deviceMeta').textContent=d.connected?(d.desktop_name+' · '+d.width+'×'+d.height):('Macro-control channel: '+d.message);
+    $('performanceStats').textContent=`Macro VNC sampling: ${Number(d.actual_capture_fps||0).toFixed(1)} FPS · screenshot processing: ${d.capture_duration_ms??'—'} ms · frame age: ${d.frame_age_ms??'—'} ms · target: ${d.capture_fps||'—'} FPS · frames: ${d.frame_count||0}`;
+    if(d.width&&d.height){deviceWidth=d.width;deviceHeight=d.height;fitLiveWrap();if(!captureMode){liveWrap.classList.add('visible');$('screenPlaceholder').style.display='none';}}
+    $('resolutionText').textContent=d.width&&d.height?d.width+' × '+d.height:'— × —';
+    $('settingsStatus').textContent=`noVNC JPEG ${$('viewerQuality').value} · compression ${$('viewerCompression').value} · macro ${d.macro_capture_fps||8} FPS${d.capture_mode==='macro'?' · active':''}`;
+    $('runDot').className='run-dot '+(d.macro_running?'running':'');
+    $('runText').textContent=d.macro_running?'Macro running':'Macro idle · waiting to run';
+    $('runBtn').disabled=d.macro_running;$('stopBtn').disabled=!d.macro_running;
+  }catch(e){}
+}
+async function pollLogs(){
+  try{
+    const res=await fetch('/api/logs');const items=await res.json();
+    const box=$('logsContent');const wasBottom=box.scrollTop+box.clientHeight>=box.scrollHeight-18;
+    if(items.length!==lastLogsCount){
+      box.innerHTML='';
+      for(const item of items){const row=document.createElement('div');row.className='log-row '+(item.level==='error'?'error':item.level==='warn'?'warn':'');
+        const tm=document.createElement('span');tm.className='log-time';tm.textContent=item.time;
+        const msg=document.createElement('span');msg.className='log-msg';msg.textContent=item.message;
+        row.append(tm,msg);box.appendChild(row);}
+      lastLogsCount=items.length;if(wasBottom)box.scrollTop=box.scrollHeight;
+    }
+  }catch(e){}
+}
+
+connectNoVncViewer();liveWrap.classList.add('visible');$('screenPlaceholder').style.display='none';loadScript();loadTemplates();pollStatus();pollLogs();
+fetch('/api/status').then(r=>r.json()).then(d=>{$('macroCaptureFps').value=String(d.macro_capture_fps||8);$('vncEncoding').value=d.vnc_encoding||'tight';$('jpegQuality').value=String(d.jpeg_quality??3);$('vncPixelFormat').value=d.vnc_pixel_format||'auto';$('settingsStatus').textContent=`noVNC JPEG ${$('viewerQuality').value} · compression ${$('viewerCompression').value} · macro ${$('macroCaptureFps').value} FPS`;}).catch(()=>{});
+setInterval(pollStatus,1200);setInterval(pollLogs,800);
+</script>
+</body>
+</html>
